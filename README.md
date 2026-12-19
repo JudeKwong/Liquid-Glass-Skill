@@ -35,6 +35,8 @@ git clone https://github.com/JudeKwong/Liquid-Glass-Skill $HOME/.dsh/skills/liqu
 
 > 请把 https://github.com/JudeKwong/Liquid-Glass-Skill 克隆到本项目的 `.dsh/skills/liquid-glass`（Claude Code 用 `.claude/skills/liquid-glass`，Codex 用 `.agents/skills/liquid-glass`），读 `SKILL.md` 后告诉我怎么调用。
 
+不想用 git：到 [Releases](https://github.com/JudeKwong/Liquid-Glass-Skill/releases) 下载压缩包，解压后把 `liquid-glass` 文件夹放进上表对应的目录即可。
+
 新开对话说「用液态玻璃把这个窗口的按钮重做一下」即可；助手会先问清平台，再给三种搭配让你选。
 
 ## 三种搭配

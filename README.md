@@ -68,10 +68,11 @@ assets/presets/           参数模板
 `assets/wpf/` 是一个独立的 WPF 解决方案：纯 CPU 合成，只依赖 WPF，抓取窗口背后的桌面做折射、色散与边沿高光。
 
 ```powershell
-dotnet build assets/wpf/LiquidGlass.slnx -c Release
-dotnet test  assets/wpf/tests/LiquidGlass.Tests/LiquidGlass.Tests.csproj
-dotnet run   --project assets/wpf/samples/LiquidGlass.Demo
-dotnet run   --project assets/wpf/samples/LiquidGlass.Demo -- --selftest   # 打印哈希，退出码 0/1
+cd assets/wpf   # global.json 锁了 .NET 10 SDK 10.0.404，要在这一层跑
+dotnet build LiquidGlass.slnx -c Release
+dotnet test  tests\LiquidGlass.Tests\LiquidGlass.Tests.csproj
+dotnet run   --project samples\LiquidGlass.Demo
+dotnet run   --project samples\LiquidGlass.Demo -- --selftest   # 打印哈希，退出码 0/1
 ```
 
 需要 .NET 10 SDK（`assets/wpf/global.json` 锁 10.0.404）。基准哈希

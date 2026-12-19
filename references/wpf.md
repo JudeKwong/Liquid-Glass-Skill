@@ -17,6 +17,7 @@
 
 ```xml
 <ItemGroup>
+  <!-- 路径按你把 LiquidGlass 目录放在哪来写 -->
   <ProjectReference Include="..\src\LiquidGlass\LiquidGlass.csproj" />
 </ItemGroup>
 ```
@@ -187,6 +188,7 @@ IsActive=true 且 IsLoaded 且 IsVisible 且 !HasFailed → 启动 DispatcherTim
 ## 10. 自检
 
 ```powershell
+# 在 assets/wpf/ 下运行（global.json 在这一层）
 dotnet run --project samples\LiquidGlass.Demo -- --selftest   # 打印哈希，退出码 0/1
 dotnet test tests\LiquidGlass.Tests\LiquidGlass.Tests.csproj  # 32 个用例
 ```

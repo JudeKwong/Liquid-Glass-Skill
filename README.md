@@ -67,12 +67,26 @@ DesktopBackdropCapture.ExcludeFromCapture(
 
 ## 给 AI 助手的 Skill
 
-`.dsh/skills/liquid-glass/` 是一份可直接用的 Skill：说一句「把这个窗口做成液态玻璃」，助手就按这套流程接手。
+说一句「把这个窗口做成液态玻璃」，助手就按这套流程接手。同一份 Skill 放了三份，各工具读各自的目录：
 
-- 入口 `SKILL.md`：平台分流、三种搭配、手感与验收口径；
+| 工具 | 路径 |
+| --- | --- |
+| DeepSeek Harness | `.dsh/skills/liquid-glass/` |
+| Claude Code | `.claude/skills/liquid-glass/` |
+| Codex | `.agents/skills/liquid-glass/` |
+
+- 入口 `SKILL.md`：平台分流、三种搭配、手感与验收口径。DSH 读 `whenToUse`，Claude Code 读 `when_to_use`，两个字段都写了，互不干扰；
+- `agents/openai.yaml`：Codex 的界面信息（`display_name`、`short_description`、`default_prompt`）；
 - `references/`：WPF 接入、Web 接入、材质分层、按压回弹、口语调参词表、验收清单；
 
-按 DSH 的目录约定，项目内 `.dsh/skills/` 会被自动发现；想全机可用，把整个 `liquid-glass` 目录复制到 `~/.dsh/skills/`。
+后两份是镜像，改完用脚本同步，别手改：
+
+```powershell
+pwsh scripts/sync-skills.ps1          # 重新镜像
+pwsh scripts/sync-skills.ps1 -Check   # 校验是否漂移；不一致返回 1
+```
+
+想全机可用，把目录复制到用户级根：DSH `~/.dsh/skills/`、Claude Code `~/.claude/skills/`、Codex `~/.agents/skills/`。
 
 ## 参数
 

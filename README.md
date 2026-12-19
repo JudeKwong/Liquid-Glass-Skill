@@ -65,6 +65,15 @@ DesktopBackdropCapture.ExcludeFromCapture(
 - `IsActive = false` 时完全不抓屏，回到宿主自己的外观。
 - 抓屏/合成失败会置 `HasFailed`，并停止刷新，宿主据此回退。
 
+## 给 AI 助手的 Skill
+
+`.dsh/skills/liquid-glass/` 是一份可直接用的 Skill：说一句「把这个窗口做成液态玻璃」，助手就按这套流程接手。
+
+- 入口 `SKILL.md`：平台分流、三种搭配、手感与验收口径；
+- `references/`：WPF 接入、Web 接入、材质分层、按压回弹、口语调参词表、验收清单；
+
+按 DSH 的目录约定，项目内 `.dsh/skills/` 会被自动发现；想全机可用，把整个 `liquid-glass` 目录复制到 `~/.dsh/skills/`。
+
 ## 参数
 
 | 字段 | 默认（Liquid） | 含义 |

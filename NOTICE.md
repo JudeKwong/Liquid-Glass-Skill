@@ -11,7 +11,7 @@
 ## 2. LiquidGlass（WPF 材质库，MIT）
 
 - 位置：`assets/wpf/`（类库、示例、测试与可复现规范）。
-- 仓库：<https://github.com/JudeKwong/LiquidGlass>
+- 仓库：<https://github.com/JudeKwong/Liquid-Glass-Skill>
 - 材质数学移植自 **Atrium Desktop**，按其 MIT 许可使用：
 
 ```

@@ -3,6 +3,8 @@
 给 AI 编程助手的 **Skill**：说一句「把这个窗口做成液态玻璃」，助手会按同一套语言落地 ——
 桌面用真实抓屏折射的 WPF 材质，网页用可弯曲背景的 JS 组件。
 
+> 仓库 `Liquid-Glass-Skill`，技能名 `liquid-glass`，安装目录用技能名。
+
 - 入口：[SKILL.md](SKILL.md)
 - 三种搭配、按压/拖动/回弹手感、口语调参词表、验收清单，都在 `references/`
 - 随包两套实现：`assets/wpf/`（C# 材质库 + 示例 + 32 个用例）与 `assets/web/`（MIT 组件，可选 WebGL 折射）
@@ -20,15 +22,15 @@
 
 ```powershell
 # 项目内安装
-git clone https://github.com/JudeKwong/LiquidGlass .dsh/skills/liquid-glass
+git clone https://github.com/JudeKwong/Liquid-Glass-Skill .dsh/skills/liquid-glass
 
 # 或全机可用
-git clone https://github.com/JudeKwong/LiquidGlass $HOME/.dsh/skills/liquid-glass
+git clone https://github.com/JudeKwong/Liquid-Glass-Skill $HOME/.dsh/skills/liquid-glass
 ```
 
 也可以把下面这段直接发给助手：
 
-> 请把 https://github.com/JudeKwong/LiquidGlass 克隆到本项目的 `.dsh/skills/liquid-glass`（Claude Code 用 `.claude/skills/liquid-glass`，Codex 用 `.agents/skills/liquid-glass`），读 `SKILL.md` 后告诉我怎么调用。
+> 请把 https://github.com/JudeKwong/Liquid-Glass-Skill 克隆到本项目的 `.dsh/skills/liquid-glass`（Claude Code 用 `.claude/skills/liquid-glass`，Codex 用 `.agents/skills/liquid-glass`），读 `SKILL.md` 后告诉我怎么调用。
 
 新开对话说「用液态玻璃把这个窗口的按钮重做一下」即可；助手会先问清平台，再给三种搭配让你选。
 

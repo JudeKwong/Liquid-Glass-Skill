@@ -23,7 +23,7 @@
 ```
 
 跨项目复用时：把 `assets/wpf/src/LiquidGlass/` 整个目录（8 个 `.cs` + csproj）拷进解决方案，或做子模块；源码也发布在
-<https://github.com/JudeKwong/LiquidGlass>。没有 NuGet 包。
+<https://github.com/JudeKwong/Liquid-Glass-Skill>。没有 NuGet 包。
 
 ## 2. 最小骨架
 

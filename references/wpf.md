@@ -1,6 +1,6 @@
 # WPF 接入 · LiquidGlass 材质库
 
-本仓库 `src/LiquidGlass/` 是唯一需要的东西：纯 CPU 合成、零第三方依赖，只依赖 WPF。
+随包的 `assets/wpf/src/LiquidGlass/` 是唯一需要的东西：纯 CPU 合成、零第三方依赖，只依赖 WPF。
 它做的是**透过一块圆角玻璃看你窗口背后的真实桌面**——不是模糊你自己界面里的内容。
 
 ## 0. 先过一遍前置条件
@@ -21,7 +21,8 @@
 </ItemGroup>
 ```
 
-跨仓库复用时：克隆 <https://github.com/JudeKwong/LiquidGlass>，把 `src/LiquidGlass/` 整个目录（8 个 `.cs` + csproj）拷进解决方案，或做子模块。没有 NuGet 包。
+跨项目复用时：把 `assets/wpf/src/LiquidGlass/` 整个目录（8 个 `.cs` + csproj）拷进解决方案，或做子模块；源码也发布在
+<https://github.com/JudeKwong/LiquidGlass>。没有 NuGet 包。
 
 ## 2. 最小骨架
 

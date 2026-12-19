@@ -20,4 +20,4 @@ releases/
 .tmp*/
 
 # 基准图生成时可能留下的临时文件
-docs/golden/*.tmp
+assets/wpf/golden/*.tmp

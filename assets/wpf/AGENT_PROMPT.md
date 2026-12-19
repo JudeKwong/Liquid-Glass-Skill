@@ -13,7 +13,7 @@
 
 1. `SPEC.md` —— 规范本体：坐标系、参数映射、连续圆角、mip、逐像素流程、光照、基准图。
 2. `src/LiquidGlass/` —— 参考实现（C#，MIT），只作为对照，不要照抄文件结构。
-3. `docs/golden/liquid-200x72.png` —— 基准输出图；`docs/golden/liquid-200x72.sha256` —— 其哈希。
+3. `golden/liquid-200x72.png` —— 基准输出图；`golden/liquid-200x72.sha256` —— 其哈希。
 
 ## 硬性验收（缺一不可）
 
@@ -24,7 +24,7 @@
    09268A4DD95E087A65E4130C68B001BE6A427908A4B26D1144015B6F6B53B7FB
    ```
 
-2. 逐像素与 `docs/golden/liquid-200x72.png` 比对：每个通道最大偏差 **0**。
+2. 逐像素与 `golden/liquid-200x72.png` 比对：每个通道最大偏差 **0**。
 3. 形状不变量：四角 alpha = 0；中心 alpha = 255；左右两半的 alpha 镜像差 ≤ 2。
 4. 不许"看起来像"：不接受换用 CSS `backdrop-filter`、GPU 模糊、近似高斯等替代实现来凑哈希。
 
@@ -49,7 +49,7 @@
   SPEC.md                 // 可从本仓库复制，不要改数值
   src/…                   // 实现（含材质参数、连续圆角、mip、逐像素合成）
   tests/…                 // 至少包含基准哈希用例 + 形状不变量用例
-  docs/golden/…           // 基准图与哈希（可从本仓库复制）
+golden/…                // 基准图与哈希（可从本仓库复制）
 ```
 
 ## 自检命令（C# 参考）

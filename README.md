@@ -1,123 +1,102 @@
-# LiquidGlass
+# 液态玻璃 · Liquid Glass
 
-WPF 用的**液态玻璃（Liquid Glass）材质**：实时抓取窗口背后的桌面，边沿按透镜截面位移，
-三条彩色通道各偏一点做出色散，再补边沿高光与内侧柔光。纯 CPU 合成，只依赖 WPF，
-不引入任何第三方包、不需要 GPU 着色器、不需要 DirectX 交换链。
+给 AI 编程助手的 **Skill**：说一句「把这个窗口做成液态玻璃」，助手会按同一套语言落地 ——
+桌面用真实抓屏折射的 WPF 材质，网页用可弯曲背景的 JS 组件。
 
-本仓库把 [WinIslands](https://github.com/JudeKwong/WinIslands) 灵动岛里使用的那套材质抽出来，
-**并附带一份可复现规范**，让任何实现（人或 AI、任何语言）都能做出逐像素一致的效果。
+- 入口：[SKILL.md](SKILL.md)
+- 三种搭配、按压/拖动/回弹手感、口语调参词表、验收清单，都在 `references/`
+- 随包两套实现：`assets/wpf/`（C# 材质库 + 示例 + 32 个用例）与 `assets/web/`（MIT 组件，可选 WebGL 折射）
 
-- 规范：[SPEC.md](SPEC.md)
-- 给另一个 AI 的施工单：[AGENT_PROMPT.md](AGENT_PROMPT.md)
-- 基准输出：`docs/golden/liquid-200x72.png`，SHA-256 `09268A4D…53B7FB`
+## 安装
 
-## 目录
+本仓库根目录就是技能目录，按助手放到对应位置即可：
 
-```
-src/LiquidGlass/            类库（net10.0-windows，UseWPF）
-  GlassMaterial.cs          材质参数、Liquid/Frosted 预设、→ GlassSpec 映射
-  GlassMode.cs              Off / Liquid / Frosted / Custom 四态
-  CornerProfile.cs          连续圆角（squircle）解析边界
-  GlassBackdrop.cs          背景纹理 + 盒式滤波 mip 链
-  GlassCompositor.cs        逐像素合成（本项目的核心）
-  DesktopBackdropCapture.cs GDI BitBlt 抓屏 + 排除出屏幕捕获
-  LiquidGlassLayer.cs       可直接放进 WPF 的 FrameworkElement
-  GlassDiagnostics.cs       可注入的日志出口
-samples/LiquidGlass.Demo/   演示：整窗一块玻璃 + 实时参数面板
-tests/LiquidGlass.Tests/    32 个用例：参数映射、圆角、形状、折射、基准哈希
-docs/golden/                基准图与哈希
-```
-
-## 构建与运行
-
-需要 **.NET 10 SDK**（`global.json` 已锁定 10.0.404）。
-
-```powershell
-dotnet build LiquidGlass.slnx -c Release
-dotnet test  tests\LiquidGlass.Tests\LiquidGlass.Tests.csproj
-dotnet run   --project samples\LiquidGlass.Demo
-```
-
-演示程序是**一整块透明置顶的玻璃**，右侧能实时切模式、调参数；按住左侧拖动条移动窗口，
-右键退出。把播放器或网页拖到它后面，能直接看到边沿的位移与色散。
-
-## 在 WPF 里用
-
-```xml
-<Window WindowStyle="None" AllowsTransparency="True" Background="Transparent">
-  <Grid>
-    <lg:LiquidGlassLayer x:Name="Glass" CornerRadius="36"/>
-    <!-- 内容放上面；图层本身 IsHitTestVisible=false -->
-  </Grid>
-</Window>
-```
-
-```csharp
-Glass.Material = GlassMaterial.Liquid();     // 或 GlassMaterial.Frosted()
-Glass.IsActive = true;
-
-// 关键：让窗口从屏幕捕获里消失，否则抓到的是自己
-DesktopBackdropCapture.ExcludeFromCapture(
-    new WindowInteropHelper(this).Handle, true);
-```
-
-- 图层尺寸跟随它所在的元素；圆角跟 `CornerRadius`（跟随卡片圆角裁剪半径即可）。
-- `IsActive = false` 时完全不抓屏，回到宿主自己的外观。
-- 抓屏/合成失败会置 `HasFailed`，并停止刷新，宿主据此回退。
-
-## 给 AI 助手的 Skill
-
-说一句「把这个窗口做成液态玻璃」，助手就按这套流程接手。同一份 Skill 放了三份，各工具读各自的目录：
-
-| 工具 | 路径 |
+| 助手 | 放这里 |
 | --- | --- |
 | DeepSeek Harness | `.dsh/skills/liquid-glass/` |
 | Claude Code | `.claude/skills/liquid-glass/` |
 | Codex | `.agents/skills/liquid-glass/` |
-
-- 入口 `SKILL.md`：平台分流、三种搭配、手感与验收口径。DSH 读 `whenToUse`，Claude Code 读 `when_to_use`，两个字段都写了，互不干扰；
-- `agents/openai.yaml`：Codex 的界面信息（`display_name`、`short_description`、`default_prompt`）；
-- `references/`：WPF 接入、Web 接入、材质分层、按压回弹、口语调参词表、验收清单；
-
-后两份是镜像，改完用脚本同步，别手改：
+| 其他支持 Agent Skills 的助手 | 任意技能根目录 |
 
 ```powershell
-pwsh scripts/sync-skills.ps1          # 重新镜像
-pwsh scripts/sync-skills.ps1 -Check   # 校验是否漂移；不一致返回 1
+# 项目内安装
+git clone https://github.com/JudeKwong/LiquidGlass .dsh/skills/liquid-glass
+
+# 或全机可用
+git clone https://github.com/JudeKwong/LiquidGlass $HOME/.dsh/skills/liquid-glass
 ```
 
-想全机可用，把目录复制到用户级根：DSH `~/.dsh/skills/`、Claude Code `~/.claude/skills/`、Codex `~/.agents/skills/`。
+也可以把下面这段直接发给助手：
 
-## 参数
+> 请把 https://github.com/JudeKwong/LiquidGlass 克隆到本项目的 `.dsh/skills/liquid-glass`（Claude Code 用 `.claude/skills/liquid-glass`，Codex 用 `.agents/skills/liquid-glass`），读 `SKILL.md` 后告诉我怎么调用。
 
-| 字段 | 默认（Liquid） | 含义 |
+新开对话说「用液态玻璃把这个窗口的按钮重做一下」即可；助手会先问清平台，再给三种搭配让你选。
+
+## 三种搭配
+
+手感相同，只差反光强度与显现时机。可以组合，例如「选 1，播放键用 3」。
+
+| # | 名称 | 观感 |
 | --- | --- | --- |
-| Transparency | 0.95 | 0 = 全染色，1 = 全透明 |
-| Blur | 0.50 | 0 = 清晰背景，1 = 完全磨砂 |
-| Refraction | 30 | 边沿最大位移（DIP） |
-| Edge | 24 | 折射带宽度（DIP） |
-| Dispersion | 0.30 | 三通道位移相对差（色散） |
-| Highlight | 0.80 | 边沿高光强度 |
-| Shadow | 0.30 | 投影强度（卡片式用法建议 0） |
-| Tint | `#FFFFFF` | 染色 |
+| 1 | 自然融合（默认） | 主要操作常驻柔和玻璃，亮边克制 |
+| 2 | 低调微光 | 静止接近原样，按住才浮起一圈细光 |
+| 3 | 晶莹通透 | 常驻玻璃有强方向高光，边沿色散明显 |
 
-`Frosted` 预设：`0.72 / 1.00 / 8 / 10 / 0.10 / 0.55 / 0.28 / #F2F4FA`。
+## 目录
 
-## 性能
+```
+SKILL.md                  技能入口：平台分流、三种搭配、骨架、验收
+references/
+  wpf.md                  WPF 接入手册：API、参数、性能、坑、自检
+  web.md                  Web 接入手册：组件、backdrop、画质档位、回退
+  design.md               材质分层、明暗与背景规则
+  interaction.md          弹簧数值、状态机、WPF 弹簧配方、无障碍
+  parameters.md           口语 → 参数、四层合并、记录与迁移
+  validation.md           验收清单与常见失败
+agents/openai.yaml        Codex 的界面信息（display_name / default_prompt）
+assets/wpf/               WPF 参考实现（MIT）
+  src/LiquidGlass/        类库：抓屏、mip、逐像素合成、FrameworkElement
+  samples/                演示：整窗一块玻璃 + 实时参数面板
+  tests/                  32 个用例：参数映射、形状、折射、基准哈希
+  SPEC.md                 可复现规范（逐像素）
+  golden/                 基准图与哈希
+assets/presets/           参数模板
+```
 
-420×96 @1 DPI 一帧的逐像素合成约 **2 ms**（单核的百分之几）；拖到 2 DPI 时像素数 ×4，
-约 8 ms。图层静止时按稀疏哈希跳过重算，20 fps 刷新，尺寸变化后 700 ms 内提到 60 fps。
+## WPF 参考实现
 
-## 限制
+`assets/wpf/` 是一个独立的 WPF 解决方案：纯 CPU 合成，只依赖 WPF，抓取窗口背后的桌面做折射、色散与边沿高光。
 
-- 只支持 Windows（依赖 `BitBlt` 与 `SetWindowDisplayAffinity`）。
-- 单一形状：不支持多块玻璃熔化、Dock 波峰、按压涟漪（见 `SPEC.md §8`）。
-- 必须能把窗口排除出屏幕捕获（Win10 2004+），否则会把自己折进玻璃里 —— 这时请回退为不透明外观。
-- 目标框架缺省为 `net10.0-windows10.0.19041.0`；下调到 `net8.0-windows` 只需改 csproj，
-  代码本身没有用 net10 专有 API。
+```powershell
+dotnet build assets/wpf/LiquidGlass.slnx -c Release
+dotnet test  assets/wpf/tests/LiquidGlass.Tests/LiquidGlass.Tests.csproj
+dotnet run   --project assets/wpf/samples/LiquidGlass.Demo
+dotnet run   --project assets/wpf/samples/LiquidGlass.Demo -- --selftest   # 打印哈希，退出码 0/1
+```
 
-## 许可证
+需要 .NET 10 SDK（`assets/wpf/global.json` 锁 10.0.404）。基准哈希
+`09268A4DD95E087A65E4130C68B001BE6A427908A4B26D1144015B6F6B53B7FB`，任何移植都拿它验收。
 
-MIT，见 [LICENSE](LICENSE)。材质数学移植自 [Atrium Desktop](https://github.com/wynter-yaxley/atrium-desktop)（MIT），
-逐像素实现与参数映射参考了它的 `native/core/render/shaders/glass.hlsl` 与 `settings/Atrium.Settings/GlassPreview.cs`，
-详见 [NOTICE.md](NOTICE.md)。
+怎么把它接进宿主窗口、有哪些坑（抓屏排除、`Shadow=0`、面积上限、录屏黑洞），见 `references/wpf.md`。
+
+## Web 组件
+
+`assets/web/` 拷进项目，按顺序引入，然后挂载：
+
+```html
+<link rel="stylesheet" href="glass/glass.css">
+<script src="glass/core.js"></script>
+<script src="glass/optics.js"></script>   <!-- 需要完整折射时 -->
+<script src="glass/button.js"></script>
+<script>
+  LiquidGlass.button('#play', { reflection: 'soft', appearance: 'persistent' });
+</script>
+```
+
+保留真实的 `button` / `input` 与业务监听，玻璃只加一层装饰；要完整折射就传 `backdrop`，否则自动退到 CSS 分层外观。
+
+## 许可
+
+- 本仓库文档与 Skill 结构：MIT，见 [LICENSE](LICENSE)。
+- WPF 库：MIT；材质数学移植自 Atrium Desktop（MIT）。
+- 完整来源、引用范围与未引入的部分见 [NOTICE.md](NOTICE.md)。

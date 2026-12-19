@@ -1,8 +1,0 @@
-interface:
-  display_name: "液态玻璃 · Liquid Glass"
-  short_description: "给 WPF 窗口和网页控件接入液态玻璃，含反光、手感与验收"
-  brand_color: "#9CC7FF"
-  default_prompt: "用 $liquid-glass 把这个窗口的主要控件做成液态玻璃，保留原有布局、图标和功能。"
-
-policy:
-  allow_implicit_invocation: true

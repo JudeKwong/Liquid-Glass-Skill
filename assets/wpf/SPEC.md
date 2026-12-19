@@ -187,7 +187,7 @@ B = 255 - v ;  G = v ;  R = v ;  A = 255
 09268A4DD95E087A65E4130C68B001BE6A427908A4B26D1144015B6F6B53B7FB
 ```
 
-- 参考图：`docs/golden/liquid-200x72.png`（同一次渲染的 PNG）。
+- 参考图：`golden/liquid-200x72.png`（同一次渲染的 PNG）。
 - 参考实现里的用例：`tests/LiquidGlass.Tests/GoldenTests.cs`。
 
 > 注意：该哈希对浮点实现敏感。x64 + IEEE 754 双/单精度、按本规范顺序计算即可命中；

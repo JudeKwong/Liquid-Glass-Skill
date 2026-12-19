@@ -130,6 +130,6 @@ Closed += (_, _) =>
 
 ## 资源与许可
 
-- WPF 库源码：本仓库 `src/LiquidGlass/`（MIT）。
+- WPF 库源码：本 Skill 随包的 `assets/wpf/src/LiquidGlass/`（MIT）。
 - 上游的 `SKILL.md` 与 `references/` 为 GPL-3.0-only，本 Skill 不含其文字。
 - 详见同目录 `NOTICE.md` 与 `LICENSE-MIT`。

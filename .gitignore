@@ -1,0 +1,23 @@
+# 构建产物
+bin/
+obj/
+artifacts/
+publish/
+
+# 本地发布目录（按《通用文件管理要求》，产物不混进源码）
+releases/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+
+# 临时文件
+*.tmp
+*.log
+.tmp*/
+
+# 基准图生成时可能留下的临时文件
+docs/golden/*.tmp

@@ -40,19 +40,19 @@ npx wrangler pages deploy site --project-name liquid-glass-skill --branch master
 
 ## 域名
 
-三个自定义域名已挂到 Pages 项目上，但**DNS 记录要单独建**（wrangler 的 OAuth 令牌没有 DNS 写权限，
-Pages 因此没能自动补记录）。在 `judekwong.com` 这个 zone 里加三条，全部开启代理（橙色云）：
+三个自定义域名已挂在 Pages 项目上，DNS 记录也已建好（CNAME → `liquid-glass-skill.pages.dev`，全部开启代理），
+状态 `active`，证书由 Cloudflare 自动签发。
 
-| 类型 | 名称 | 内容 | 代理 |
-| --- | --- | --- | --- |
-| CNAME | `liquid-glass-skill` | `liquid-glass-skill.pages.dev` | 已代理 |
-| CNAME | `liquidglassskill` | `liquid-glass-skill.pages.dev` | 已代理 |
-| CNAME | `liquidglass` | `liquid-glass-skill.pages.dev` | 已代理 |
+| 主机 | 行为 |
+| --- | --- |
+| `liquid-glass-skill.judekwong.com` | 主域名，直接服务站点 |
+| `liquidglassskill.judekwong.com` | 301 → 主域名（保留路径与查询串） |
+| `liquidglass.judekwong.com` | 301 → 主域名（保留路径与查询串） |
 
-或者更省事：Cloudflare 面板 → Workers & Pages → `liquid-glass-skill` → **Custom domains**，
-把三个域名各点一次；面板有 DNS 权限，会自动补记录。
-
-记录生效后 Pages 会自动签发证书，`custom domain` 状态从 `pending` 变 `active`。
+> 注意：DNS 记录**不能用 wrangler 的 OAuth 令牌建**。实测 `POST /zones/{zone}/dns_records` 返回
+> `403 code=10000`，`POST /accounts/{id}/workers/domains` 返回 `405 Method not allowed for this authentication scheme`，
+> 因为 wrangler 的 scope 列表里没有 `dns:*`。要么在面板里加（本仓库就是这么做的），要么用带 `Zone.DNS:Edit` 的 API Token。
+> 新项目重新接入时，先在面板把三条 CNAME 建好，Pages 侧不用改。
 
 ## 为什么重定向写在 `_worker.js`
 

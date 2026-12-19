@@ -5,9 +5,12 @@
 
 > 仓库 `Liquid-Glass-Skill`，技能名 `liquid-glass`，安装目录用技能名。
 
+官网：<https://liquid-glass-skill.judekwong.com>　·　[Playground](https://liquid-glass-skill.judekwong.com/liquid-glass/)
+
 - 入口：[SKILL.md](SKILL.md)
 - 三种搭配、按压/拖动/回弹手感、口语调参词表、验收清单，都在 `references/`
 - 随包两套实现：`assets/wpf/`（C# 材质库 + 示例 + 32 个用例）与 `assets/web/`（MIT 组件，可选 WebGL 折射）
+- 官网源码在 `site/`，部署到 Cloudflare Pages（说明见 [site/README.md](site/README.md)）
 
 ## 安装
 

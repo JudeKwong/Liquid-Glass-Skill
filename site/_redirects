@@ -1,0 +1,3 @@
+# 同站路径规范化。域名级 301（两个别名）不在 _redirects 支持范围内，见 README 的说明。
+/liquid-glass /liquid-glass/ 308
+/index.html / 301

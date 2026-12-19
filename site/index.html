@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>液态玻璃 Skill · 让界面有一层真的会弯光的玻璃</title>
+<meta name="description" content="Liquid-Glass-Skill：给 AI 编程助手的液态玻璃技能。WPF 抓取桌面做真实折射，Web 用可弯曲背景的组件；三种搭配、一套手感、逐像素可复现。">
+<link rel="canonical" href="https://liquid-glass-skill.judekwong.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="液态玻璃 Skill">
+<meta property="og:description" content="WPF 真实桌面折射 + Web 可弯曲背景组件，三种搭配、一套手感。">
+<meta property="og:url" content="https://liquid-glass-skill.judekwong.com/">
+<meta property="og:image" content="https://liquid-glass-skill.judekwong.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/backdrop.webp" as="image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/glass/glass.css">
+</head>
+<body>
+
+<img class="page-bg" id="page-backdrop" src="/assets/backdrop.webp" alt="" aria-hidden="true" decoding="async">
+<div class="page-veil" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="6" fill="url(#g1)" stroke="rgba(255,255,255,.45)"/>
+      <path d="M7 8.5c2.2-1.6 5.6-2.2 9.4-1.2" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linecap="round"/>
+      <defs><linearGradient id="g1" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#cfe4ff" stop-opacity=".92"/><stop offset=".55" stop-color="#7ea9d8" stop-opacity=".45"/><stop offset="1" stop-color="#20344d" stop-opacity=".75"/>
+      </linearGradient></defs>
+    </svg>
+    <span>Liquid Glass <em>Skill</em></span>
+  </a>
+  <nav>
+    <a class="hide-sm" href="#presets">三种搭配</a>
+    <a class="hide-sm" href="#paths">实现</a>
+    <a class="hide-sm" href="#install">安装</a>
+    <a class="gh" href="https://github.com/JudeKwong/Liquid-Glass-Skill" rel="noopener">
+      GitHub
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M4 2h6v6M10 2 3 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Agent Skill · MIT</p>
+        <h1>让界面有一层<br><span class="dim">真的会弯光的玻璃。</span></h1>
+        <p class="lede">装一次，之后只要说一句「把这里做成液态玻璃」。WPF 抓下窗口背后的桌面做折射，Web 用能弯曲背景的组件；三种搭配共用一套手感，改一个维度不会打乱其他三个。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/liquid-glass/">在浏览器里试</a>
+          <a class="btn btn-ghost" href="https://github.com/JudeKwong/Liquid-Glass-Skill" rel="noopener">读源码</a>
+        </div>
+        <div class="installbar glass">
+          <code id="clone-line">git clone <span class="tok">https://github.com/JudeKwong/Liquid-Glass-Skill</span> .dsh/skills/liquid-glass</code>
+          <button class="copy" type="button" data-copy="git clone https://github.com/JudeKwong/Liquid-Glass-Skill .dsh/skills/liquid-glass">复制</button>
+        </div>
+      </div>
+
+      <div class="specimen">
+        <div class="player glass" id="player">
+          <div class="cover">
+            <img id="cover-img" src="/assets/backdrop.webp" alt="背景素材" decoding="async">
+            <div class="shade"></div>
+            <button class="play" id="play" type="button" aria-label="播放">
+              <svg width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+                <path d="M2.5 2.6c0-.9 1-1.5 1.8-1L18 9.4c.8.5.8 1.7 0 2.2L4.3 20.4c-.8.5-1.8-.1-1.8-1V2.6Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <div class="meta"><b>Night Drive</b><span>01:24 / 03:57</span></div>
+          <div class="track">
+            <input id="progress" type="range" min="0" max="100" value="35" aria-label="播放进度">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" id="presets">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">三种搭配</span>
+        <h2>反光、显现、材质、手感，四件事分开调。</h2>
+        <p>手感完全一样，只有反光强度与显现时机不同。可以组合——「选 1，播放键用 3」是合法指令。</p>
+      </div>
+      <div class="presets">
+        <article class="preset glass" data-tone="soft">
+          <div class="shot"><img src="/assets/backdrop-small.webp" alt="" loading="lazy"><div class="pane"></div></div>
+          <h3>自然融合</h3>
+          <p>主要操作常驻柔和玻璃，亮边克制，略带环境色。深浅主题都稳，默认推荐。</p>
+          <div class="tune">reflection: soft · persistent</div>
+        </article>
+        <article class="preset glass" data-tone="subtle">
+          <div class="shot"><img src="/assets/backdrop-small.webp" alt="" loading="lazy"><div class="pane"></div></div>
+          <h3>低调微光</h3>
+          <p>静止时几乎看不出，按住才浮起一圈细光。深色界面、看视频、低干扰工具用这套。</p>
+          <div class="tune">reflection: subtle · interaction</div>
+        </article>
+        <article class="preset glass" data-tone="crystal">
+          <div class="shot"><img src="/assets/backdrop-small.webp" alt="" loading="lazy"><div class="pane"></div></div>
+          <h3>晶莹通透</h3>
+          <p>常驻玻璃有强方向高光，边沿分出彩色。照片上的播放键、主操作按钮最适合。</p>
+          <div class="tune">reflection: crystal · persistent</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="paths">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">两条实现</span>
+        <h2>桌面看的是真桌面，网页弯的是真背景。</h2>
+        <p>不是半透明加模糊。WPF 抓屏后逐像素重采样；Web 在 WebGL 里沿圆角轮廓弯折背景，读不到背景时退回分层光影并如实说明。</p>
+      </div>
+      <div class="paths">
+        <article class="path glass">
+          <span class="tag">C# · WPF</span>
+          <h3>抓屏折射，纯 CPU 合成</h3>
+          <p>把抓到的桌面像素按圆角截面位移，再补边沿高光与色散。只依赖 WPF，不引第三方包、不需要 GPU 着色器。</p>
+          <ul class="spec">
+            <li><code>net10.0-windows</code>，可降到 <code>net8.0-windows</code></li>
+            <li>Win10 2004+；窗口需排除出屏幕捕获</li>
+            <li>420×96 一帧约 2ms，静止时自动跳过重算</li>
+            <li>基准哈希固定，任何移植都拿它验收</li>
+          </ul>
+        </article>
+        <article class="path glass">
+          <span class="tag">JS · CSS</span>
+          <h3>保留你的按钮，只加一层玻璃</h3>
+          <p>按钮、连续切换栏、滑块、开关直接用原生的元素接管，业务监听不动。给得出的背景就做完整折射，给不出就走分层外观。</p>
+          <ul class="spec">
+            <li>无构建步骤，<code>&lt;script&gt;</code> 引入即用</li>
+            <li>共用一套弹簧与手势状态机</li>
+            <li>键盘、读屏、减少动态效果都保留</li>
+            <li>WebGL 不可用时自动降级，不报错</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">安装</span>
+        <h2>三步，之后交给助手。</h2>
+        <p>仓库根目录就是技能目录。放进对应工具的技能根，新开一个对话即可。</p>
+      </div>
+      <div class="install glass">
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <div>
+              <h4>放进技能根目录</h4>
+              <p id="install-cmd-text">选择你的助手：</p>
+              <div class="tabbar" id="install-tabs" role="tablist" aria-label="选择助手">
+                <button role="tab" aria-selected="true" data-path=".dsh/skills/liquid-glass">DeepSeek Harness</button>
+                <button role="tab" aria-selected="false" data-path=".claude/skills/liquid-glass">Claude Code</button>
+                <button role="tab" aria-selected="false" data-path=".agents/skills/liquid-glass">Codex</button>
+              </div>
+              <div class="installbar glass" style="margin-top:14px">
+                <code id="install-line">git clone <span class="tok">https://github.com/JudeKwong/Liquid-Glass-Skill</span> .dsh/skills/liquid-glass</code>
+                <button class="copy" type="button" id="install-copy">复制</button>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <div>
+              <h4>开一个新对话</h4>
+              <p>助手会读到 <code>SKILL.md</code>，按平台分流，再问你想要哪套观感。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <div>
+              <h4>直接说</h4>
+              <p>「把这个窗口的播放键做成液态玻璃，保留原有功能。」剩下的是按验收清单逐条过。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quality">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">调参</span>
+        <h2>四个维度，互不覆盖。</h2>
+        <p>用户只会说「反光太白」「按住再出来」「回弹慢一点」。技能里有一张词表，把这些话翻成具体参数，改一个不重置其他三个。</p>
+      </div>
+      <div class="dims">
+        <div class="dim"><b>反光</b><span>柔和 / 微光 / 通透，三档强度，别循环调。</span></div>
+        <div class="dim"><b>显现</b><span>常驻，或按住才出现；静止时状态仍要看得见。</span></div>
+        <div class="dim"><b>材质</b><span>厚度、磨砂、通透度；厚不等于糊。</span></div>
+        <div class="dim"><b>手感</b><span>弹簧频率与阻尼；位移按控件宽度比例算。</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap row">
+    <span>© 2026 JudeKwong</span>
+    <a href="https://github.com/JudeKwong/Liquid-Glass-Skill" rel="noopener">仓库</a>
+    <a href="/liquid-glass/">Playground</a>
+    <a href="https://github.com/JudeKwong/Liquid-Glass-Skill/blob/master/LICENSE" rel="noopener">MIT</a>
+  </div>
+</footer>
+
+<script src="/glass/core.js"></script>
+<script src="/glass/optics.js"></script>
+<script src="/glass/button.js"></script>
+<script src="/glass/tabs.js"></script>
+<script src="/glass/track.js"></script>
+<script src="/glass/slider.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -137,5 +137,5 @@ Closed += (_, _) =>
 ## 资源与许可
 
 - WPF 库源码：本 Skill 随包的 `assets/wpf/src/LiquidGlass/`（MIT）。
-- Web 组件：本 Skill `assets/web/`（MIT，**保留文件头声明**）；预设 `assets/presets/`。
+- Web 组件：本 Skill `assets/web/`（MIT）；预设 `assets/presets/`。
 - 详见同目录 `NOTICE.md` 与 `LICENSE-MIT`。

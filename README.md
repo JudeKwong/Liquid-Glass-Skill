@@ -111,6 +111,6 @@ dotnet run   --project samples\LiquidGlass.Demo -- --selftest   # 打印哈希�
 ## 许可
 
 - 本仓库文档与 Skill 结构：MIT，见 [LICENSE](LICENSE)。
-- Web 组件与参数模板：MIT，第三方版权与许可文本见 [LICENSE-MIT](LICENSE-MIT) 与各源文件文件头。
+- Web 组件与参数模板：MIT，许可文本见 [LICENSE-MIT](LICENSE-MIT)。
 - WPF 库：MIT；材质数学移植自 Atrium Desktop（MIT）。
 - 第三方声明见 [NOTICE.md](NOTICE.md)。

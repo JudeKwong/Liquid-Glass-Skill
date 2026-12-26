@@ -5,7 +5,7 @@
 ## 1. Web 组件与预设（MIT）
 
 - 位置：`assets/web/`（`core.js`、`optics.js`、`glass.css`、`button.js`、`tabs.js`、`track.js`、`slider.js`、`switch.js`、`surface.js`、`recipe.js`）、`assets/presets/`，以及官网 `site/glass/` 的同一份代码副本。
-- 许可：MIT。版权与完整许可文本见同目录 [LICENSE-MIT](LICENSE-MIT)，各源文件头部也保留了原始声明；这些声明需随代码一起保留。
+- 许可：MIT。完整许可文本见同目录 [LICENSE-MIT](LICENSE-MIT)。
 - 本仓库的说明文字为原创。
 
 ## 2. LiquidGlass（WPF 材质库，MIT）

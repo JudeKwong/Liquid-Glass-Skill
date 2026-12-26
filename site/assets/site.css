@@ -1,6 +1,6 @@
 /* ==========================================================================
    Liquid Glass Skill · 站点样式
-   底色取自素材，玻璃分两层：可交互的用 Liquid Glass 组件（真折射），
+   底色取自素材，玻璃分两层：可交互的用 玻璃组件（真折射），
    静态大块用分层近似（模糊 + 渐变 + 边光），与设计文档的分层模型一致。
    ========================================================================== */
 
@@ -49,7 +49,7 @@ body {
   overflow-x: hidden;
 }
 
-/* 固定背景图：视觉底色，同时是 Liquid Glass 组件的 backdrop 来源 */
+/* 固定背景图：视觉底色，同时是 玻璃组件的 backdrop 来源 */
 .page-bg {
   position: fixed;
   inset: 0;
@@ -223,7 +223,7 @@ a { color: inherit; text-decoration: none; }
 
 .btn-sm { height: 38px; padding: 0 16px; font-size: 14px; }
 
-/* Liquid Glass 按钮宿主：去掉自身底色，玻璃由组件绘制 */
+/* 玻璃按钮宿主：去掉自身底色，玻璃由组件绘制 */
 .qg-btn { background: transparent !important; }
 
 /* ---------- 首页 Hero ---------- */

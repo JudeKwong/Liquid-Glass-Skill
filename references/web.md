@@ -1,6 +1,6 @@
-# Web 接入 · Liquid Glass 玻璃组件 3.0.1（MIT）
+# Web 接入 · 玻璃组件（MIT）
 
-`assets/web/` 里的十个文件是随包的实现（上游 Liquid Glass **3.0.1**），直接拷进项目、保留文件头的 MIT 声明即可用。纯 JS/CSS，无构建步骤；`optics.js` 在有 WebGL 时做真实折射，没有就退到 CSS 分层外观。
+`assets/web/` 里的十个文件是随包的实现，直接拷进项目、保留文件头的 MIT 声明即可用。纯 JS/CSS，无构建步骤；`optics.js` 在有 WebGL 时做真实折射，没有就退到 CSS 分层外观。
 
 | 文件 | 作用 |
 | --- | --- |

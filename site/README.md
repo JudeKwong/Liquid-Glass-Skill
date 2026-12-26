@@ -23,7 +23,7 @@ npx wrangler pages dev site --port 4180
 index.html                 首页
 liquid-glass/index.html    Playground（/liquid-glass/）
 assets/                    站点样式、脚本、背景图、OG 图
-glass/                     Liquid Glass 组件（MIT，从仓库 assets/web 拷入，勿单独改）
+glass/                     玻璃组件（MIT，从仓库 assets/web 拷入，勿单独改）
 _worker.js                 域名归一：别名 301 到主域名
 _headers                   缓存与安全头
 _redirects                 同站路径规范化（host 级跳转不在此文件）

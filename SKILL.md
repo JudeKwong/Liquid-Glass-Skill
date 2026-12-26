@@ -4,7 +4,7 @@ description: 把界面做成液态玻璃。WPF 窗口用本仓库的 C# 材质�
 whenToUse: 用户说「做成液态玻璃」「玻璃拟态」「OriginOS 那种按压反光」「给这个窗口加玻璃」，或要求在 WPF 窗口 / Web 页面里加玻璃按钮、底栏、滑块、开关、整窗玻璃时。
 when_to_use: 用户说「做成液态玻璃」「玻璃拟态」「OriginOS 那种按压反光」「给这个窗口加玻璃」，或要求在 WPF 窗口 / Web 页面里加玻璃按钮、底栏、滑块、开关、整窗玻璃时。
 metadata:
-  version: 1.1.0
+  version: 1.0.1
 ---
 
 # 液态玻璃 · Liquid Glass
@@ -137,5 +137,5 @@ Closed += (_, _) =>
 ## 资源与许可
 
 - WPF 库源码：本 Skill 随包的 `assets/wpf/src/LiquidGlass/`（MIT）。
-- 上游的 `SKILL.md` 与 `references/` 为 GPL-3.0-only，本 Skill 不含其文字。
+- Web 组件：本 Skill `assets/web/`（MIT，**保留文件头声明**）；预设 `assets/presets/`。
 - 详见同目录 `NOTICE.md` 与 `LICENSE-MIT`。

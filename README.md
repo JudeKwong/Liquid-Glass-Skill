@@ -9,7 +9,7 @@
 
 - 入口：[SKILL.md](SKILL.md)
 - 三种搭配、按压/拖动/回弹手感、口语调参词表、验收清单，都在 `references/`
-- 随包两套实现：`assets/wpf/`（C# 材质库 + 示例 + 32 个用例）与 `assets/web/`（Liquid Glass **3.0.1**，MIT：按钮 / 连续栏 / 滑块 / 开关 / **GlassSurface 容器** / 可选 WebGL 折射）
+- 随包两套实现：`assets/wpf/`（C# 材质库 + 示例 + 32 个用例）与 `assets/web/`（MIT：按钮 / 连续栏 / 滑块 / 开关 / **GlassSurface 容器** / 可选 WebGL 折射）
 - 官网源码在 `site/`，部署到 Cloudflare Pages（说明见 [site/README.md](site/README.md)）
 
 ## 安装
@@ -67,7 +67,8 @@ assets/wpf/               WPF 参考实现（MIT）
   tests/                  32 个用例：参数映射、形状、折射、基准哈希
   SPEC.md                 可复现规范（逐像素）
   golden/                 基准图与哈希
-assets/presets/           3.0.1 预设：defaults / music / reading / messages / project.example
+assets/web/               Web 玻璃组件（MIT）：含 surface.js、recipe.js
+assets/presets/           预设：defaults / music / reading / messages / project.example
 ```
 
 ## WPF 参考实现
@@ -110,5 +111,6 @@ dotnet run   --project samples\LiquidGlass.Demo -- --selftest   # 打印哈希�
 ## 许可
 
 - 本仓库文档与 Skill 结构：MIT，见 [LICENSE](LICENSE)。
+- Web 组件与参数模板：MIT，第三方版权与许可文本见 [LICENSE-MIT](LICENSE-MIT) 与各源文件文件头。
 - WPF 库：MIT；材质数学移植自 Atrium Desktop（MIT）。
-- 完整来源、引用范围与未引入的部分见 [NOTICE.md](NOTICE.md)。
+- 第三方声明见 [NOTICE.md](NOTICE.md)。

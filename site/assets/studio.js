@@ -10,6 +10,7 @@
   const DEFAULTS = {
     reflection: 'soft',
     appearance: 'persistent',
+    material: 0.82,
     thickness: 1,
     refraction: 1,
     frost: 1,
@@ -79,6 +80,13 @@
 
     track('loop', q.switch('#demo-loop', options()));
 
+    // 3.0 的通用玻璃容器：真实内容留在原布局里，玻璃是一层
+    track('surface', q.surface('#demo-surface', {
+      ...options(),
+      material: state.material,
+      radius: 18
+    }));
+
     // 参数控件本身也是玻璃
     const reflectionEl = document.getElementById('opt-reflection');
     const markReflection = (node) => {
@@ -113,6 +121,16 @@
         }
       }));
     }
+
+    track('material', q.slider('#opt-material', {
+      ...options(),
+      accent: '#9cc7ff',
+      onPreview: (v) => {
+        state.material = round(v);
+        byName.surface?.update({ material: state.material });
+        apply();
+      }
+    }));
 
     track('light', q.switch('#opt-light', options()));
 
@@ -158,6 +176,7 @@
     const view = { ...opts };
     delete view.backdrop;
     delete view.theme;
+    view.material = state.material;
 
     for (const h of handles) h.update?.(opts);
 
@@ -165,6 +184,7 @@
     output('refraction', state.refraction);
     output('frost', state.frost);
     output('opacity', state.opacity);
+    output('material', state.material);
 
     if (readout) readout.textContent = state.reflection + ' · ' + state.appearance;
 
@@ -180,11 +200,12 @@
     document.querySelectorAll('#opt-reflection [role="tab"]').forEach((b) => {
       b.setAttribute('aria-selected', b.dataset.v === state.reflection ? 'true' : 'false');
     });
-    for (const id of ['thickness', 'refraction', 'frost', 'opacity']) {
+    for (const id of ['thickness', 'refraction', 'frost', 'opacity', 'material']) {
       const input = document.getElementById('opt-' + id);
       input.value = String(state[id]);
       byName[id]?.sync?.();
     }
+    byName.surface?.update({ material: state.material });
     byName.reflection?.sync?.();
     byName.interaction?.sync?.();
     byName.light?.sync?.();

@@ -3,6 +3,8 @@ name: liquid-glass
 description: 把界面做成液态玻璃。WPF 窗口用本仓库的 C# 材质库（真实桌面折射、色散、边沿高光），Web 页面用随包的 MIT 组件（JS/CSS，可选 WebGL 折射）。含三种视觉搭配、按压/拖动/回弹手感、口语调参词表与验收清单。
 whenToUse: 用户说「做成液态玻璃」「玻璃拟态」「OriginOS 那种按压反光」「给这个窗口加玻璃」，或要求在 WPF 窗口 / Web 页面里加玻璃按钮、底栏、滑块、开关、整窗玻璃时。
 when_to_use: 用户说「做成液态玻璃」「玻璃拟态」「OriginOS 那种按压反光」「给这个窗口加玻璃」，或要求在 WPF 窗口 / Web 页面里加玻璃按钮、底栏、滑块、开关、整窗玻璃时。
+metadata:
+  version: 1.1.0
 ---
 
 # 液态玻璃 · Liquid Glass
@@ -75,20 +77,24 @@ Closed += (_, _) =>
 
 四条不能省的：`AllowsTransparency`、`ExcludeFromCapture` 成功后才 `IsActive`、`Shadow = 0`、`HasFailed` 时宿主必须有自己不透底的背景。
 
-### Web（随包 MIT 组件，`assets/web/`）
+### Web（随包 MIT 组件 3.0.1，`assets/web/`）
 
 ```html
 <link rel="stylesheet" href="glass/glass.css">
 <script src="glass/core.js"></script>
 <script src="glass/optics.js"></script>
+<script src="glass/surface.js"></script>   <!-- 面板 / 卡片 / 搜索栏外壳 -->
 <script src="glass/button.js"></script>
 <script>
-  LiquidGlass.button('#play', { reflection: 'soft', appearance: 'persistent' });
+  LiquidGlass.button('#play', { play: true, material: 0, reflection: 'soft' });
+  LiquidGlass.surface('#card', { material: 0.82, radius: 20 });
 </script>
 ```
 
 - 保留真实的 `button` / `a` / `input[type=range]` / `input[type=checkbox]` 和业务监听；玻璃只加一层装饰（`aria-hidden`、`pointer-events:none`）。
 - 要完整折射就传 `backdrop`（同源 canvas / img，或 `(ctx, bounds)` 回调）；没有就走 CSS 分层外观，并说明「有方向性反光与弹性，但镜片下的内容不会真正弯曲」。
+- 3.x：`material`（0 水晶 ↔ 1 磨砂）、`clarity`、`smoothing`、`shine`、`damping` 是新维度；`surface` 还能展开/收起、嵌套用 `nesting`。动态背景用 `liveBackdrop`，多个组件共用取样用 `sharedBackdrop`。
+- 需要读可移植配置（`assets/presets/music.json` 等 `schema:3` JSON）就再加载 `recipe.js`，走 `GlassRecipe.parse → verifyTargets → resolve`。
 - 改参数用 `update()`，不要重新挂载；卸载前 `destroy()`。
 
 ## 手感（两端同源）

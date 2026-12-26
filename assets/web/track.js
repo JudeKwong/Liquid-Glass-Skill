@@ -17,17 +17,17 @@
     const lo=()=>el.min===''?0:+el.min;
     const hi=()=>el.max===''?100:+el.max;
     const percent=()=>toggle?Number(el.checked):q.clamp((el.valueAsNumber-lo())/(hi()-lo()||1));
-    function sync(){
+    function readValue(){
       if(!drag)pos.t=percent();
       host.classList.toggle('qg-disabled',q.off(el));
-      m.wake();
     }
+    function sync(){readValue();m.wake()}
     m.sync=sync;
     function measure(){
       rect=host.getBoundingClientRect();rtl=getComputedStyle(el).direction==='rtl';
       host.classList.toggle('qg-rtl',rtl);
       if(first){pos.reset(percent());first=false}
-      sync();
+      readValue();
     }
     m.measure=measure;
     const tw=()=>toggle?Math.min(rect.height-6,rect.width*.52):Math.min(m.cfg.thumbWidth??42,rect.width*.45);
@@ -99,6 +99,10 @@
       if(waiting&&(m.cfg.reduced||Math.abs(pos.x-pos.t)<.105&&Math.abs(pos.v)<2.8)){
         waiting=false;press.tune(18.5/m.cfg.release,.72);press.t=0;
       }
+    };
+    if(m.cfg.inspectable)m.previewPress=on=>{
+      if(drag)return;
+      waiting=false;press.tune(on?28:28/m.cfg.release,.78);press.t=on?1:0;m.wake();
     };
     m.pending=()=>waiting;
     m.paint=()=>{

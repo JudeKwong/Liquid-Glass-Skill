@@ -2,9 +2,10 @@
 
 本仓库是一个 Skill，随包两种实现：WPF 桌面材质库与 Web 玻璃组件。文字说明为本仓库撰写；代码与素材来自下列项目。
 
-## 1.  Liquid Glass 2.0（MIT）
+## 1.  Liquid Glass 3.0.1（MIT）
 
-- 引入范围：`assets/web/`（`core.js`、`optics.js`、`glass.css`、`button.js`、`tabs.js`、`track.js`、`slider.js`、`switch.js`）与 `assets/presets/`。
+- 引入范围：`assets/web/`（`core.js`、`optics.js`、`glass.css`、`button.js`、`tabs.js`、`track.js`、`slider.js`、`switch.js`，3.0.0 起新增 `surface.js`、`recipe.js`）与 `assets/presets/`（`defaults.json`、`project.example.json`、`music.json`、`reading.json`、`messages.json`）。
+- 上游 README 把 2.0 与 3.0 原创的 `assets/web/`、`assets/presets/` 声明为 MIT；本仓库只取这一范围。官网 `site/glass/` 是同一份代码的副本。
 - **未引入**：上游的 `SKILL.md`、`references/`（GPL-3.0-only），以及与本仓库无关的 Android 源码、体验馆与对照图。本仓库的说明文字是重新写的，不是上游文档的翻译或改写副本。
 - 上游体验馆与对照图中的照片遵循 Unsplash 许可，未随本仓库分发。
 

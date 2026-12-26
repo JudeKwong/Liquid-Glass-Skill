@@ -7,6 +7,13 @@
 | 语义 | Web（`glass.*` options） | WPF（`GlassMaterial`） |
 | --- | --- | --- |
 | 反光强度 | `reflection: soft/subtle/crystal` | `Highlight`（0–1.5） |
+| 材质：水晶 ↔ 磨砂 | `material` 0–1（3.x；容器默认 0.82） | 用 `Liquid()` / `Frosted()` 两套预设表示 |
+| 背景原色保留 | `clarity` 0–1（3.x） | 无独立项，靠 `Transparency` / `Blur` 近似 |
+| 圆角曲线过渡 | `smoothing` 0–1（3.x） | `CornerProfile` 的连续圆角（始终开启） |
+| 反光倍率 | `shine` 0–2（3.x） | 无独立项 |
+| 弹簧阻尼 | `damping` 0.65–1.5（3.x） | 自实现弹簧的 `ζ` |
+| 容器玻璃 | `glass.surface(el, …)`（3.x） | `LiquidGlassLayer` 整窗材质 |
+| 导航镜片放大 | `tabMode` / `tabIconScale` / `tabTextScale`（3.x） | 无对应项 |
 | 常驻 / 按住才显现 | `appearance: persistent/interaction` | 图层外层 `Opacity` 动画 |
 | 玻璃厚度 | `thickness`（0–2） | `Edge` + `Refraction` 同抬 |
 | 镜片弯曲幅度 | `refraction`（0–2） | `Refraction`（0–80 DIP） |
@@ -26,16 +33,21 @@
 | 用户说 | Web | WPF |
 | --- | --- | --- |
 | 反光太白，弱一档 | `reflection` 降一档：crystal → soft → subtle；已是 subtle 就只收窄亮边 | `Highlight` −0.15；别循环回强档 |
+| 反光太白（3.x） | 先试 `shine` ↓（0.8）；再降 `reflection` | 同左 |
 | 平时别亮，按住再出来 | `appearance:'interaction'` | 外层 `Opacity` 静止 0、按住 1；检查静止时选中态可辨 |
 | 再透明一点 | `opacity` −0.1~0.2 | `Transparency` +0.03，必要时 `Blur` −0.1 |
-| 磨砂重了 | 该实例 `frost ≈ 0.75` | `Blur` 0.25 以下才有「刚起雾」的观感 |
+| 磨砂重了 | 该实例 `material ↓`（往 0 走）或 `frost ≈ 0.75` | `Blur` 0.25 以下才有「刚起雾」的观感 |
+| 原色被压暗、像瓶底 | 水晶上试 `clarity:1` | — |
+| 圆角接得不自然 | 保持半径，试 `smoothing:1`（正圆/胶囊不吃） | 已内置连续圆角 |
 | 玻璃更厚，背景别太扭 | `thickness → 1.15`，`refraction` 保持或 0.9 | `Edge` +4，`Refraction` 持平 |
 | 边沿再明显一点 | `thickness` +0.1 | `Refraction` +4 且 `Edge` +4（比值 1–1.8） |
 | 色散再花一点 | `reflection: crystal` | 先把 `Blur` 降到 0.25 以下，再 `Dispersion` +0.1 或抬 `Refraction` |
 | 轻点更 Q 弹 | `elasticity` +0.15 | 弹簧 `sx/sy` 系数 ×1.15，注意别超过 1.12 的整体形变 |
 | 更跟手，别拉太长 | `follow → 1.1` 或 `stretch → 0.8` | 拖动弹簧 `ω` ×1.1，位移上限不变 |
 | 回弹慢一点 | `release → 1.12` | 回弹段 `ω` ÷1.12 |
-| 弹得太久 | 提高对应段的 `ζ`（0.78 → 0.85） | 同上 |
+| 弹得太多 | `damping → 1.1`（0.65–1.5，越小越晃） | 提高对应段的 `ζ`（0.78 → 0.85） |
+| 图标文字跟着抖 | `contentMotion:'fixed'`（或 `subtle`） | 不适用 |
+| 导航文字被镜片盖住 | 3.0.1 已修；仍想保留原样用 `tabMode:'original'` | — |
 | 白天柔和、夜里微光 | `dark:{ reflection:'subtle' }` 例外 | 主题切换时换一套 `Highlight` |
 | 图标别跟着变胖 | — | 图标反向缩放 `mark = 1 + .058a` 必须加 |
 | 恢复默认 | 删掉这一层的覆盖，继承上层 | 重新赋 `GlassMaterial.Liquid()` |
@@ -55,7 +67,7 @@ WPF 没有配置系统：宿主自己做一份 settings（`GlassMode` 的四态�
 
 ## 数值范围
 
-- Web 普通项 0–2，`follow`/`release` 0.35–2，非有限值回落 1。
+- Web 普通项 0–2，`follow`/`release` 0.35–2，`damping` 0.65–1.5，`clarity`/`smoothing`/`material` 0–1，非有限值回落 1。
 - WPF：`Transparency` 0–1、`Blur` 0–1、`Refraction` 0–80、`Edge` 1–80、`Dispersion` 0–1、`Highlight` 0–1.5、`Shadow` 0–1；`Normalize()` 会夹。
 - 越界不是「更强」，是失真：`Refraction > 60` 且 `Edge < 20` 会翻折出重复纹理。
 
@@ -66,7 +78,7 @@ WPF 没有配置系统：宿主自己做一份 settings（`GlassMode` 的四态�
 ```json
 {
   "schema": 1,
-  "runtime": "2.0.0",
+  "runtime": "3.0.1",
   "platform": "web | wpf",
   "mode": "adaptive",
   "settings": { "reflection": "soft", "dark": { "reflection": "subtle" } },

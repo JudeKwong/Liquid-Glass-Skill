@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "runtime": "2.0.0",
+  "runtime": "3.0.1",
   "platform": "web",
   "mode": "adaptive",
   "settings": {
@@ -25,7 +25,9 @@
       },
       "hostAction": "togglePlayback",
       "originalStyle": "player.css .transport",
-      "mount": "player.js"
+      "mount": "player.js",
+      "scene": "music",
+      "key": "play"
     },
     {
       "id": "#modes",
@@ -33,7 +35,10 @@
       "options": {},
       "hostAction": "setMode",
       "originalStyle": "player.css .mode",
-      "mount": "player.js"
+      "mount": "player.js",
+      "scene": "music",
+      "key": "modes"
     }
-  ]
+  ],
+  "recipe": "theme/glass.json"
 }

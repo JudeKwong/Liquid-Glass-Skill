@@ -111,6 +111,14 @@
         </div>
       </div>
 
+      <div class="stage-block">
+        <span class="stage-label">玻璃容器 · GlassSurface（3.0）</span>
+        <div class="stage-surface" id="demo-surface">
+          <b>这张卡片是 glass.surface()</b>
+          <span>面前的内容仍是原布局里的真实节点，玻璃只是一层；鼠标移上来有跟随反光，材质由右侧「材质」滑杆控制。</span>
+        </div>
+      </div>
+
       <p class="stage-note" id="render-note" hidden></p>
     </section>
 
@@ -132,6 +140,11 @@
           <input type="checkbox" id="opt-interaction" aria-label="按住才显现">
           <label for="opt-interaction">按住才显现</label>
         </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="opt-material">材质（水晶 0 → 磨砂 1）</label><output id="out-material">0.82</output></div>
+        <div class="range-row"><input id="opt-material" type="range" min="0" max="1" step="0.01" value="0.82" aria-label="材质"></div>
       </div>
 
       <div class="field">
@@ -172,6 +185,7 @@
 
 <script src="/glass/core.js"></script>
 <script src="/glass/optics.js"></script>
+<script src="/glass/surface.js"></script>
 <script src="/glass/button.js"></script>
 <script src="/glass/tabs.js"></script>
 <script src="/glass/track.js"></script>

@@ -959,3 +959,16 @@ h2 {
   font-size: 12.5px;
   line-height: 1.65;
 }
+
+/* 3.0 GlassSurface 演示：自身无底色，玻璃层由 surface.js 追加在末尾 */
+.stage-surface {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  color: var(--ink);
+}
+
+.stage-surface b { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.stage-surface span { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }

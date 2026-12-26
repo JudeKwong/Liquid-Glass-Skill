@@ -9,7 +9,7 @@
 
 - 入口：[SKILL.md](SKILL.md)
 - 三种搭配、按压/拖动/回弹手感、口语调参词表、验收清单，都在 `references/`
-- 随包两套实现：`assets/wpf/`（C# 材质库 + 示例 + 32 个用例）与 `assets/web/`（MIT 组件，可选 WebGL 折射）
+- 随包两套实现：`assets/wpf/`（C# 材质库 + 示例 + 32 个用例）与 `assets/web/`（Liquid Glass **3.0.1**，MIT：按钮 / 连续栏 / 滑块 / 开关 / **GlassSurface 容器** / 可选 WebGL 折射）
 - 官网源码在 `site/`，部署到 Cloudflare Pages（说明见 [site/README.md](site/README.md)）
 
 ## 安装
@@ -67,7 +67,7 @@ assets/wpf/               WPF 参考实现（MIT）
   tests/                  32 个用例：参数映射、形状、折射、基准哈希
   SPEC.md                 可复现规范（逐像素）
   golden/                 基准图与哈希
-assets/presets/           参数模板
+assets/presets/           3.0.1 预设：defaults / music / reading / messages / project.example
 ```
 
 ## WPF 参考实现
@@ -95,13 +95,17 @@ dotnet run   --project samples\LiquidGlass.Demo -- --selftest   # 打印哈希�
 <link rel="stylesheet" href="glass/glass.css">
 <script src="glass/core.js"></script>
 <script src="glass/optics.js"></script>   <!-- 需要完整折射时 -->
+<script src="glass/surface.js"></script>  <!-- 面板 / 卡片 / 搜索栏外壳 -->
 <script src="glass/button.js"></script>
 <script>
-  LiquidGlass.button('#play', { reflection: 'soft', appearance: 'persistent' });
+  LiquidGlass.button('#play', { play: true, material: 0, reflection: 'soft' });
+  LiquidGlass.surface('#card', { material: 0.82, radius: 20 });
 </script>
 ```
 
 保留真实的 `button` / `input` 与业务监听，玻璃只加一层装饰；要完整折射就传 `backdrop`，否则自动退到 CSS 分层外观。
+3.x 新增 `material`（0 水晶 ↔ 1 磨砂）、`clarity`、`smoothing`、`shine`、`damping`、`nesting`，以及 `glass.surface()` 容器、
+`sharedBackdrop` / `liveBackdrop` 取样与 `recipe.js` 可移植配置（`schema:3`）。详见 `references/web.md`。
 
 ## 许可
 

@@ -1,10 +1,18 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.1",
   "defaults": {
+    "tabMode": "smooth",
+    "tabIconScale": 1.18,
+    "tabTextScale": 1.08,
+    "tabMask": true,
+    "tabAccent": true,
+    "contentMotion": "auto",
     "reflection": "soft",
     "appearance": "persistent",
     "quality": "auto",
     "theme": "auto",
+    "clarity": 0,
+    "smoothing": 0,
     "thickness": 1,
     "frost": 1,
     "opacity": 1,
@@ -14,13 +22,24 @@
     "follow": 1,
     "release": 1,
     "reduceMotion": false,
-    "highlight": true
+    "highlight": true,
+    "shine": 1,
+    "damping": 1,
+    "ambient": true,
+    "glint": true,
+    "nesting": "blend"
   },
   "choices": [
     {
       "id": 1,
       "name": "自然融合",
-      "reflection": "soft",
+      "tabMode": "smooth",
+    "tabIconScale": 1.18,
+    "tabTextScale": 1.08,
+    "tabMask": true,
+    "tabAccent": true,
+    "contentMotion": "auto",
+    "reflection": "soft",
       "primary": "persistent",
       "secondary": "interaction"
     },
@@ -71,6 +90,11 @@
       "appearance": "persistent",
       "width": 58,
       "height": 34
+    },
+    "surface": {
+      "material": 0.82,
+      "appearance": "persistent",
+      "glint": true
     }
   },
   "motion": {
@@ -138,6 +162,23 @@
     "follow": [
       0.35,
       2
+    ],
+    "material": [
+      0,
+      1
+    ],
+    "damping": [
+      0.65,
+      1.5
     ]
-  }
+  },
+  "materials": {
+    "water": 0,
+    "matte": 1
+  },
+  "coverage": [
+    "accent",
+    "balanced",
+    "full"
+  ]
 }

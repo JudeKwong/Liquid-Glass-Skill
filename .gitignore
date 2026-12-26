@@ -14,6 +14,9 @@ releases/
 *.suo
 *.DotSettings.user
 
+# wrangler 本地缓存
+.wrangler/
+
 # 临时文件
 *.tmp
 *.log

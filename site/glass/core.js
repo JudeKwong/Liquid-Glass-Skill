@@ -435,7 +435,7 @@
     register(type,mount) {
       q[type]=(target,options={})=>{
         const el=node(target);
-        if(!el)throw Error('Liquid Glass '+type+' target not found');
+        if(!el)throw Error('LiquidGlass '+type+' target not found');
         const active=byNode.get(el);
         if(active&&active.type===type){active.update(options);return active}
         active?.destroy();
